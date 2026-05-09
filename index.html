@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nexus Studio | Animated Portfolio</title>
+  <!-- Google Fonts & FontAwesome (advanced icons) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS Library (Scroll animations) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #05070a;
+      color: #eef5ff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* custom cursor (advanced) */
+    .cursor-dot,
+    .cursor-outline {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      z-index: 9999;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #00e0ff;
+      box-shadow: 0 0 8px #00e0ff;
+    }
+
+    .cursor-outline {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid rgba(0, 224, 255, 0.7);
+      background: transparent;
+      transition: all 0.12s ease-out;
+    }
+
+    /* glassmorphism & global */
+    section {
+      padding: 100px 8%;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #fff, #4d9eff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 12px rgba(0, 224, 255, 0.4);
+    }
+
+    /* navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.2rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(5, 7, 10, 0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff, #7bc5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ddd;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #00e0ff;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #00e0ff;
+      transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: #00e0ff;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      flex: 1;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #00e0ff, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 2rem;
+      color: #b0c4de;
+      max-width: 550px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(95deg, #0077ff, #00c3ff);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(0, 119, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0, 119, 255, 0.4);
+    }
+
+    .btn-outline {
+      border: 1px solid #00e0ff;
+      background: transparent;
+      color: #00e0ff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 224, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stat h3 {
+      font-size: 2rem;
+      color: #00e0ff;
+    }
+
+    /* floating shapes animation */
+    .shape {
+      position: absolute;
+      background: radial-gradient(circle, rgba(0,224,255,0.2), transparent);
+      border-radius: 50%;
+      filter: blur(50px);
+      z-index: 0;
+      animation: float 12s infinite alternate;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px) translateX(0px); opacity: 0.5; }
+      100% { transform: translateY(-40px) translateX(20px); opacity: 0.8; }
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      background: rgba(20, 25, 35, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #00e0ff80;
+      box-shadow: 0 30px 40px -20px rgba(0,224,255,0.3);
+    }
+
+    .project-img {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .project-info {
+      padding: 1.5rem;
+    }
+
+    .project-info h3 {
+      font-size: 1.5rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .tags span {
+      background: rgba(0, 224, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    /* about section with advanced 3d tilt (simple) */
+    .about-content {
+      display: flex;
+      gap: 4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: #cbd5e6;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .skill-bars {
+      margin-top: 2rem;
+    }
+
+    .skill {
+      margin-bottom: 1rem;
+    }
+
+    .skill span {
+      font-weight: 500;
+    }
+
+    .bar {
+      background: #1e293b;
+      height: 6px;
+      border-radius: 10px;
+      margin-top: 6px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .progress {
+      background: linear-gradient(90deg, #00e0ff, #a855f7);
+      width: 0%;
+      height: 100%;
+      border-radius: 10px;
+      transition: width 1.2s cubic-bezier(0.22, 0.97, 0.36, 1);
+    }
+
+    /* contact form */
+    .contact-container {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      background: rgba(12, 18, 28, 0.6);
+      border-radius: 2rem;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0,224,255,0.2);
+    }
+
+    .contact-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-form input, .contact-form textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 14px 20px;
+      border-radius: 18px;
+      color: white;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: #00e0ff;
+      box-shadow: 0 0 12px rgba(0,224,255,0.2);
+    }
+
+    button[type="submit"] {
+      background: #00e0ff20;
+      backdrop-filter: blur(4px);
+      border: 1px solid #00e0ff;
+      padding: 12px;
+      font-weight: bold;
+      color: #00e0ff;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background: #00e0ff;
+      color: #05070a;
+      box-shadow: 0 0 16px #00e0ff;
+    }
+
+    .contact-info {
+      flex: 0.6;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-info i {
+      width: 32px;
+      color: #00e0ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* responsive */
+    @media (max-width: 850px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 70%;
+        height: calc(100vh - 70px);
+        background: rgba(10, 15, 25, 0.95);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 3rem;
+        transition: 0.4s;
+        gap: 2rem;
+        border-right: 1px solid #00e0ff40;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .menu-btn {
+        display: block;
+      }
+      .hero-stats {
+        flex-wrap: wrap;
+      }
+      h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    /* Loading animation & custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0f1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00e0ff;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">NEXUS<span style="color:#00e0ff;">//</span>STUDIO</div>
+    <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#work" class="nav-link">Work</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content" data-aos="fade-up" data-aos-duration="1000">
+      <div class="hero-title">
+        Crafting <span>digital</span><br>experiences that <span>ignite</span>
+      </div>
+      <div class="hero-desc">
+        Award-winning creative studio focused on immersive animation, modern UI/UX, and high-performance web applications.
+      </div>
+      <div class="btn-group">
+        <a href="#work" class="btn btn-primary">Explore Work <i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-outline">Let's Talk</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3>120+</h3><p>Projects</p></div>
+        <div class="stat"><h3>45+</h3><p>Happy Clients</p></div>
+        <div class="stat"><h3>8+</h3><p>Years Excellence</p></div>
+      </div>
+    </div>
+    <div class="shape" style="width: 350px; height: 350px; top: 10%; right: -50px;"></div>
+    <div class="shape" style="width: 220px; height: 220px; bottom: 10%; left: 5%; animation-duration: 9s;"></div>
+  </section>
+
+  <!-- Projects / Work Section -->
+  <section id="work">
+    <div class="container">
+      <h2 data-aos="fade-right">Featured creations</h2>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container about-content">
+      <div class="about-text" data-aos="fade-right">
+        <h2>Beyond pixels & motion</h2>
+        <p>I'm Abdihakim Hussein — creative director & full-stack creative developer. My passion lies at the intersection of elegant motion design and high-performance code. We build web experiences that feel alive, combining advanced GSAP animations, WebGL, and responsive architecture.</p>
+        <p>Every project is a dialogue between innovation and purpose. Our studio has worked with global brands, startups, and visionaries.</p>
+        <div class="skill-bars">
+          <div class="skill"><span>UI/UX + Animation</span><div class="bar"><div class="progress" data-progress="95"></div></div></div>
+          <div class="skill"><span>Three.js / WebGL</span><div class="bar"><div class="progress" data-progress="88"></div></div></div>
+          <div class="skill"><span>React & Modern JS</span><div class="bar"><div class="progress" data-progress="92"></div></div></div>
+          <div class="skill"><span>Responsive Design</span><div class="bar"><div class="progress" data-progress="98"></div></div></div>
+        </div>
+      </div>
+      <div data-aos="fade-left" style="flex:1; text-align:center;">
+        <i class="fas fa-cube" style="font-size: 12rem; color: #00e0ff20; text-shadow: 0 0 20px #00e0ff;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2 data-aos="fade-up">Let's create magic</h2>
+      <div class="contact-container" data-aos="zoom-in">
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Full name" required>
+          <input type="email" placeholder="Email address" required>
+          <textarea rows="4" placeholder="Share your project idea..."></textarea>
+          <button type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+          <p id="formMessage" style="font-size:0.8rem; text-align:center;"></p>
+        </form>
+        <div class="contact-info">
+          <div><i class="fas fa-map-marker-alt"></i> San Francisco / Berlin</div>
+          <div><i class="fas fa-envelope"></i> hello@nexusstudio.io</div>
+          <div><i class="fab fa-instagram"></i> @nexus.studio</div>
+          <div><i class="fab fa-dribbble"></i> nexus.design</div>
+          <div style="margin-top: 1rem;"><i class="fas fa-clock"></i> 24/7 creative zone</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Nexus Studio — Immersive digital craft. All visions realized.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      once: false,
+      mirror: true,
+    });
+
+    // ------ Projects Data (Advanced dynamic loading)
+    const projects = [
+      {
+        title: "NEBULA REALM",
+        category: "WebGL / Interactive",
+        img: "https://placehold.co/600x400/111827/00e0ff?text=NEBULA",
+        tags: ["Three.js", "Shader", "Animation"],
+        bgGradient: "linear-gradient(135deg, #0f2027, #203a43, #2c5364)"
+      },
+      {
+        title: "CYBER FUSION",
+        category: "UI/UX + GSAP",
+        img: "https://placehold.co/600x400/111827/a855f7?text=CYBER",
+        tags: ["GSAP", "Responsive", "Morph"],
+      },
+      {
+        title: "ELEVATE STUDIO",
+        category: "Brand & Portfolio",
+        img: "https://placehold.co/600x400/111827/00e0ff?text=ELEVATE",
+        tags: ["Figma", "CSS Grid", "Lenis"],
+      },
+      {
+        title: "ORBIT DASH",
+        category: "Data-Driven",
+        img: "https://placehold.co/600x400/111827/4d9eff?text=ORBIT",
+        tags: ["React", "D3", "3D"],
+      },
+      {
+        title: "AETHER VISIONS",
+        category: "Motion Identity",
+        img: "https://placehold.co/600x400/111827/ff66cc?text=AETHER",
+        tags: ["After Effects", "Lottie", "Spline"],
+      },
+      {
+        title: "LUMINA AI",
+        category: "Web App",
+        img: "https://placehold.co/600x400/111827/00ccaa?text=LUMINA",
+        tags: ["AI", "Animation", "Microinteractions"],
+      }
+    ];
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+      grid.innerHTML = projects.map(proj => `
+        <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-img" style="background-image: url('${proj.img}'); background-size:cover; background-position:center;"></div>
+          <div class="project-info">
+            <h3>${proj.title}</h3>
+            <p style="color:#8da0b5; font-size:0.85rem">${proj.category}</p>
+            <div class="tags">
+              ${proj.tags.map(t => `<span>#${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    renderProjects();
+
+    // ---------- Skill bars animated when in viewport using Intersection Observer
+    const progressBars = document.querySelectorAll('.progress');
+    const skillsSection = document.querySelector('#about');
+    let animated = false;
+    const observerSkill = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !animated) {
+          progressBars.forEach(bar => {
+            const percent = bar.getAttribute('data-progress');
+            bar.style.width = percent + '%';
+          });
+          animated = true;
+          observerSkill.unobserve(skillsSection);
+        }
+      });
+    }, { threshold: 0.4 });
+    if (skillsSection) observerSkill.observe(skillsSection);
+
+    // ------ Navbar active & smooth scroll + mobile toggle
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const menuBtn = document.getElementById('menuBtn');
+    const navList = document.getElementById('navLinks');
+
+    function changeActiveLink() {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', changeActiveLink);
+    // smooth scroll for nav links
+    document.querySelectorAll('.nav-link').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+          if (navList.classList.contains('active')) navList.classList.remove('active');
+        }
+      });
+    });
+
+    menuBtn.addEventListener('click', () => {
+      navList.classList.toggle('active');
+    });
+    document.addEventListener('click', (e) => {
+      if (!navList.contains(e.target) && !menuBtn.contains(e.target) && navList.classList.contains('active')) {
+        navList.classList.remove('active');
+      }
+    });
+
+    // ----- Custom Cursor logic
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorOutline = document.querySelector('.cursor-outline');
+    if (cursorDot && cursorOutline) {
+      window.addEventListener('mousemove', (e) => {
+        cursorDot.style.transform = `translate(${e.clientX - 3}px, ${e.clientY - 3}px)`;
+        cursorOutline.style.transform = `translate(${e.clientX - 16}px, ${e.clientY - 16}px)`;
+      });
+      // hover interactive for buttons & cards
+      const hoverables = document.querySelectorAll('.btn, .project-card, .nav-link, .contact-container');
+      hoverables.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorOutline.style.transform = `scale(1.5)`;
+          cursorOutline.style.borderColor = '#ffffff';
+          cursorOutline.style.backgroundColor = '#00e0ff20';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorOutline.style.transform = `scale(1)`;
+          cursorOutline.style.borderColor = 'rgba(0, 224, 255, 0.7)';
+          cursorOutline.style.backgroundColor = 'transparent';
+        });
+      });
+      // hide cursor when leaving window
+      document.body.addEventListener('mouseleave', () => {
+        cursorDot.style.opacity = '0';
+        cursorOutline.style.opacity = '0';
+      });
+      document.body.addEventListener('mouseenter', () => {
+        cursorDot.style.opacity = '1';
+        cursorOutline.style.opacity = '1';
+      });
+    }
+
+    // advanced dynamic form handling + toast effect
+    const contactForm = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMessage');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formMsg.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Sending...';
+        setTimeout(() => {
+          formMsg.innerHTML = '<i class="fas fa-check-circle"></i> Message sent! (demo) We’ll reach out soon.';
+          formMsg.style.color = '#00e0ff';
+          contactForm.reset();
+          setTimeout(() => {
+            formMsg.innerHTML = '';
+          }, 3000);
+        }, 1200);
+      });
+    }
+
+    // Additional small parallax dynamic shape movement (simple)
+    window.addEventListener('mousemove', (e) => {
+      const shapes = document.querySelectorAll('.shape');
+      if (shapes.length) {
+        const xAxis = (window.innerWidth / 2 - e.pageX) / 50;
+        const yAxis = (window.innerHeight / 2 - e.pageY) / 50;
+        shapes[0].style.transform = `translate(${xAxis}px, ${yAxis}px)`;
+      }
+    });
+
+    // prefill progress bars to 0 initially, then animate after
+    progressBars.forEach(bar => bar.style.width = '0%');
+    // reload on orientation change reset?
+    window.addEventListener('resize', () => { if (window.innerWidth > 850 && navList.classList.contains('active')) navList.classList.remove('active'); });
+
+    // additional staggered reveal for projects via AOS already loaded, but also manual for grid
+    console.log('Portfolio ready — high responsive & advanced animations');
+  </script>
+</body>
+</html>
